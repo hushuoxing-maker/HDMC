@@ -2,318 +2,134 @@
 <html lang="zh">
 <head>
 <meta charset="UTF-8">
-<title>互动型美陈3D效果图提示词生成器 - 古月AI智能体</title>
+<title>互动型美陈3D效果图生成器 - 商业级</title>
 
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:"Microsoft YaHei";
-}
-
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft YaHei";}
 body{
-
-padding:40px;
-
-background:linear-gradient(135deg,#0f2027,#203a43,#2c5364,#6c63ff);
-background-size:400% 400%;
-animation:bgmove 18s infinite;
-
-color:white;
-
+  padding:40px;
+  background:linear-gradient(135deg,#0f0c29,#302b63,#24243e,#1a1a2e);
+  background-size:400% 400%;
+  animation:bgmove 18s infinite;
+  color:#fff;
 }
-
 @keyframes bgmove{
 0%{background-position:0% 50%}
 50%{background-position:100% 50%}
 100%{background-position:0% 50%}
 }
-
-.container{
-max-width:1200px;
-margin:auto;
-}
-
+.container{max-width:1350px;margin:auto;}
 .title{
-
-font-size:34px;
-font-weight:800;
-text-align:center;
-margin-bottom:40px;
-
-background:linear-gradient(90deg,#ffffff,#8be9ff);
--webkit-background-clip:text;
-color:transparent;
-
+  font-size:38px;font-weight:900;text-align:center;margin-bottom:10px;
+  background:linear-gradient(90deg,#ffffff,#8be9ff,#6c63ff);
+  -webkit-background-clip:text;color:transparent;
 }
-
+.sub{text-align:center;opacity:0.7;margin-bottom:40px;}
 .panel{
-
-background:rgba(255,255,255,0.1);
-backdrop-filter:blur(14px);
-
-padding:30px;
-
-border-radius:16px;
-
-box-shadow:0 20px 40px rgba(0,0,0,0.4);
-
-margin-bottom:40px;
-
+  background:linear-gradient(145deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02));
+  backdrop-filter:blur(20px);padding:30px;border-radius:20px;
+  box-shadow:0 30px 80px rgba(0,0,0,0.6);margin-bottom:40px;
 }
-
 input{
-
-width:100%;
-padding:14px;
-
-border-radius:10px;
-
-border:none;
-
-margin-top:10px;
-margin-bottom:20px;
-
-font-size:15px;
-
+  width:100%;padding:16px;border-radius:12px;border:none;margin-top:10px;
+  margin-bottom:20px;font-size:16px;background:rgba(255,255,255,0.1);color:#fff;
 }
-
 button{
-
-width:100%;
-padding:14px;
-
-border:none;
-border-radius:10px;
-
-font-size:16px;
-font-weight:700;
-
-cursor:pointer;
-
-background:linear-gradient(135deg,#6c63ff,#00c9a7);
-color:white;
-
-transition:0.3s;
-
+  width:100%;padding:16px;border:none;border-radius:12px;
+  font-size:16px;font-weight:800;cursor:pointer;
+  background:linear-gradient(135deg,#6c63ff,#00c9ff);color:white;transition:0.3s;
 }
-
 button:hover{
-
-transform:translateY(-3px);
-box-shadow:0 10px 30px rgba(0,0,0,0.4);
-
+  transform:translateY(-3px);
+  box-shadow:0 20px 60px rgba(0,0,0,0.7);
 }
-
 .results{
-
-display:grid;
-grid-template-columns:repeat(auto-fill,minmax(420px,1fr));
-gap:20px;
-
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:26px;
 }
-
 .card{
-
-background:rgba(255,255,255,0.12);
-backdrop-filter:blur(10px);
-
-padding:20px;
-
-border-radius:14px;
-
-box-shadow:0 10px 25px rgba(0,0,0,0.3);
-
-transition:0.3s;
-
+  background:linear-gradient(145deg,rgba(255,255,255,0.12),rgba(255,255,255,0.04));
+  backdrop-filter:blur(25px);padding:22px;border-radius:18px;
+  box-shadow:0 15px 50px rgba(0,0,0,0.5);transition:0.3s;position:relative;overflow:hidden;
 }
-
+.card::before{
+  content:"";position:absolute;top:0;left:0;width:100%;height:3px;
+  background:linear-gradient(90deg,#6c63ff,#00c9ff);
+}
 .card:hover{
-
-transform:translateY(-6px);
-box-shadow:0 20px 50px rgba(0,0,0,0.5);
-
+  transform:translateY(-8px) scale(1.02);
+  box-shadow:0 40px 100px rgba(0,0,0,0.8);
 }
-
-.cardTitle{
-
-font-weight:700;
-margin-bottom:10px;
-color:#8be9ff;
-
-}
-
-.prompt{
-
-white-space:pre-wrap;
-line-height:1.6;
-font-size:14px;
-
-}
-
-.copy{
-
-margin-top:12px;
-
-padding:8px 14px;
-
-border:none;
-border-radius:8px;
-
-background:#6c63ff;
-
-color:white;
-
-cursor:pointer;
-
-}
-
+.cardTitle{font-weight:700;margin-bottom:10px;color:#8be9ff;}
+.prompt{white-space:pre-wrap;line-height:1.7;font-size:14px;opacity:0.95;}
+.copy{margin-top:14px;padding:8px 14px;border:none;border-radius:8px;background:#6c63ff;color:white;cursor:pointer;}
 </style>
-
 </head>
 
 <body>
-
 <div class="container">
-
-<div class="title">
-互动型美陈3D效果图提示词生成器
-</div>
+<div class="title">互动型美陈3D效果图生成器</div>
+<div class="sub">商业级美陈方案 · AI智能生成 · 正面完全展示</div>
 
 <div class="panel">
-
-输入美陈主题：
-
-<input id="text" placeholder="例如：商场互动打卡美陈 / 品牌活动互动装置">
-
-<button onclick="create()">生成20组AI提示词</button>
-
+输入美陈名称：
+<input id="text" placeholder="例如：春节互动装置 / 圣诞打卡美陈">
+<button onclick="create()">生成20组提示词</button>
 </div>
 
 <div id="list" class="results"></div>
-
 </div>
 
-
 <script>
+function rand(arr){return arr[Math.floor(Math.random()*arr.length)];}
 
-function rand(arr){
-return arr[Math.floor(Math.random()*arr.length)]
-}
-
+// 美陈风格/元素库
 const style=[
-
-"沉浸式互动美陈装置",
-"网红打卡互动美陈",
-"未来科技互动美陈",
-"艺术互动装置美陈",
-"节日主题互动美陈",
-"品牌互动体验美陈"
-
-]
-
+"沉浸式互动美陈","网红打卡互动装置","未来科技互动美陈","艺术互动雕塑","节日主题互动美陈","品牌体验互动美陈"
+];
 const interact=[
-
-"可触摸互动装置",
-"按钮触发互动灯光",
-"感应互动灯光系统",
-"可操作机械互动装置",
-"互动屏幕装置",
-"互动拍照打卡装置"
-
-]
-
+"触控互动灯光装置","感应互动光影系统","按钮触发互动机械","互动拍照装置","互动屏幕体验区"
+];
 const photo=[
-
-"网红拍照打卡区",
-"沉浸式拍照场景",
-"主题拍照背景墙",
-"互动打卡摄影点",
-"社交分享打卡点"
-
-]
-
+"网红拍照区","沉浸式拍照背景","主题拍照装置","社交分享打卡点","视觉中心拍照点"
+];
+const material=[
+"亚克力+LED灯带","镜面不锈钢+发光结构","玻璃材质+发光雕塑","轻质雕塑+喷漆工艺","灯带+透光板材"
+];
 const light=[
-
-"沉浸式灯光氛围",
-"互动LED灯带结构",
-"动态光影装置",
-"发光艺术雕塑",
-"数字灯光互动系统"
-
-]
+"沉浸式灯光氛围","动态光影系统","渐变灯光设计","发光艺术装置","高亮视觉灯光效果"
+];
+const extra=[
+"增强空间层次感","强化互动参与感","提升用户停留时间","增强社交传播力","打造沉浸式体验","突出品牌视觉元素"
+];
 
 function create(){
-
-let text=document.getElementById("text").value
-
-if(text==""){
-alert("请输入美陈主题")
-return
-}
-
-let list=document.getElementById("list")
-
-list.innerHTML=""
-
+let text=document.getElementById("text").value;
+if(text==""){alert("请输入美陈名称");return;}
+let list=document.getElementById("list");
+list.innerHTML="";
 for(let i=1;i<=20;i++){
-
-let prompt=
-
-`你需要设计的美陈是：${rand(style)}风格的${text}3D美陈效果图，
-
-设计重点是：强调用户参与感，
-
-通过${rand(interact)}设计增强互动体验，
-
-并设置${rand(photo)}鼓励用户拍照打卡分享，
-
-灯光设计：${rand(light)}提升空间氛围和视觉吸引力，
-
-整体目标：打造可触摸、可操作、可拍照的互动型美陈空间，
-
-增强用户参与度与社交传播性，
-
-画面要求：真实3D效果图渲染，商业空间互动美陈设计，高清视觉，空间层次清晰，适用于商业提案展示，可直接用于AI绘画生成`
-
-let card=document.createElement("div")
-
-card.className="card"
-
-card.innerHTML=`
-
-<div class="cardTitle">提示词 ${i}</div>
-
-<div class="prompt">${prompt}</div>
-
-<button class="copy" onclick="copy(this)">复制提示词</button>
-
-`
-
-list.appendChild(card)
-
+let prompt=`你需要设计的美陈是：${rand(style)}《${text}》，设计重点是：强调用户参与感，通过可拍照的设计，鼓励用户互动，提升传播性。
+主背景：${rand(style)}，构建视觉核心；
+互动区：${rand(interact)}，增强用户参与体验；
+拍照打卡点：${rand(photo)}，引导用户拍照分享；
+材质说明：${rand(material)}，兼顾质感与可落地性；
+灯光效果：${rand(light)}，提升整体氛围与视觉吸引力；
+设计强化：${rand(extra)}；
+画面要求：正面完全展示视角3D效果图，纯白背景，商业级渲染，空间层次清晰，细节真实，可直接用于AI绘画生成，需要中文提示词。`;
+let card=document.createElement("div");
+card.className="card";
+card.innerHTML=`<div class="cardTitle">提示词 ${i}</div><div class="prompt">${prompt}</div><button class="copy" onclick="copy(this)">复制提示词</button>`;
+list.appendChild(card);
 }
-
 }
 
 function copy(btn){
-
-let text=btn.previousElementSibling.innerText
-
-navigator.clipboard.writeText(text)
-
-btn.innerText="已复制"
-
-setTimeout(()=>{
-btn.innerText="复制提示词"
-},1500)
-
+let text=btn.previousElementSibling.innerText;
+navigator.clipboard.writeText(text);
+btn.innerText="已复制";
+setTimeout(()=>{btn.innerText="复制提示词";},1500);
 }
-
 </script>
 
 </body>
-
 </html>
